@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Queen 💍</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --reze-pink: #ff00cc;
+            --reze-blue: #33ccff;
+        }
+
+        body, html {
+            margin: 0; padding: 0;
+            background: #000;
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* --- ENVELOPE OVERLAY --- */
+        #envelope-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #05050a;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            transition: 0.8s ease;
+        }
+
+        .envelope {
+            width: 180px; height: 130px;
+            background: #ff4d94;
+            position: relative;
+            border-radius: 0 0 10px 10px;
+            cursor: pointer;
+            box-shadow: 0 0 50px var(--reze-pink);
+            animation: pulse 2s infinite;
+        }
+
+        .envelope::before {
+            content: ""; position: absolute; top: 0; left: 0;
+            border-top: 75px solid #ff80b3;
+            border-left: 90px solid transparent;
+            border-right: 90px solid transparent;
+        }
+
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+
+        /* --- LIQUID GLASS BACKGROUND --- */
+        #main-container { display: none; }
+
+        .liquid-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -2;
+            background: linear-gradient(125deg, #05050a, #1a1a2e, #330033, #05050a);
+            background-size: 400% 400%;
+            animation: liquidMove 12s ease infinite;
+        }
+
+        .glass-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            backdrop-filter: blur(45px) saturate(160%);
+            z-index: -1;
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes liquidMove { 
+            0% { background-position: 0% 50%; } 
+            50% { background-position: 100% 50%; } 
+            100% { background-position: 0% 50%; } 
+        }
+
+        /* --- BOUNCY SECTIONS --- */
+        .section {
+            min-height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            text-align: center;
+            opacity: 0;
+            transform: scale(0.92) translateY(30px);
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .section.visible { opacity: 1; transform: scale(1) translateY(0); }
+
+        /* --- TEXT STYLES --- */
+        .chapter-title {
+            font-family: 'Pinyon Script', cursive;
+            font-size: clamp(3rem, 10vw, 4.5rem);
+            color: var(--reze-pink);
+            text-shadow: 0 0 25px var(--reze-pink);
+            margin-bottom: 10px;
+        }
+
+        .letter-text {
+            max-width: 580px;
+            font-size: 1rem;
+            line-height: 1.8;
+            font-weight: 300;
+            text-shadow: 2px 2px 12px rgba(0,0,0,1);
+        }
+
+        #timer { 
+            font-size: 1.1rem; 
+            color: var(--reze-blue); 
+            font-weight: 600; 
+            margin-bottom: 20px; 
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px var(--reze-blue);
+        }
+
+        /* --- ANIMATED X♡ --- */
+        .animated-x {
+            font-family: 'Pinyon Script', cursive;
+            font-size: 5.5rem;
+            color: var(--reze-pink);
+            display: inline-block;
+            margin-top: 15px;
+            animation: xGlow 2.5s ease-in-out infinite;
+        }
+
+        @keyframes xGlow {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 5px var(--reze-pink)); opacity: 0.7; }
+            50% { transform: scale(1.1); filter: drop-shadow(0 0 30px var(--reze-pink)); opacity: 1; }
+        }
+
+        .vday-banner {
+            font-family: 'Pinyon Script', cursive;
+            font-size: 3rem;
+            color: var(--reze-pink);
+            margin-top: 20px;
+        }
+
+        /* --- FLOATING EMOJIS --- */
+        .emoji {
+            position: fixed; bottom: -50px; pointer-events: none; z-index: -1;
+            animation: float 6s linear forwards; font-size: 24px;
+        }
+
+        @keyframes float { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: 0.6; } 100% { transform: translateY(-110vh); opacity: 0; } }
+    </style>
+</head>
+<body>
+
+    <div id="envelope-overlay" onclick="startExperience()">
+        <div class="envelope"><div style="text-align:center; padding-top:55px; font-size:30px;">❤️</div></div>
+        <p style="color:white; margin-top:30px; letter-spacing:4px; font-size: 0.8rem; font-weight: bold;">FOR MY QUEEN</p>
+    </div>
+
+    <div id="main-container">
+        <div class="liquid-bg"></div>
+        <div class="glass-overlay"></div>
+        <div id="emoji-stream"></div>
+        
+        <div class="section">
+            <h1 class="chapter-title">To My Queen...</h1>
+            <div id="timer">Loading our story...</div>
+        </div>
+
+        <div class="section">
+            <div class="letter-text">
+                my dearest <span style="color:var(--reze-pink); font-weight:600;">Mrs M</span> 🥺❤️💍 Swan🦋
+
+                from the moment I noticed you, I had no idea I was looking at the woman who would change my life forever. what started as simple msgs between two people who had chemistry became the safest place my heart has ever known🥺🫶🏼
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="letter-text">
+                since the day we made it official on <span style="color:var(--reze-pink);">3 November 2024</span>, you have been more than just my girlfriend, you became my peace, my best friend, my home and the love I once prayed for without even realizing it.♡
+
+                we have crossed distance, faced ups and downs, shared laughter, wiped each other's tears and created memories that still replay in my mind like my favorite movie.
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="letter-text">
+                every single second with you is a chapter I would relive an <span style="color:var(--reze-pink);">infinity</span> times😭❤️🦋
+
+                you have seen me at my strongest and at my most vulnerable, yet you never let go of my hand. your patience, your effort, your sacrifices and the way you continue to choose me remind me every day how blessed I am to call you mine🥺❤️😭
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="letter-text">
+                on this Valentine's day I don't just celebrate our love... I celebrate you. The woman who walked into my life and made it brighter, softer and more meaningful 🌻
+
+                I promise to keep choosing you, to keep growing with you and to keep building the beautiful story that is only just beginning.
+            </div>
+            
+            <div class="animated-x">X♡</div>
+            <div class="vday-banner">Happy Valentine's Day! 💖</div>
+            <p style="opacity:0.4; letter-spacing:4px; font-size:0.7rem; margin-top: 10px;">MR & MRS MUHARIWA</p>
+        </div>
+    </div>
+
+    <script>
+        function startExperience() {
+            document.getElementById('envelope-overlay').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('envelope-overlay').style.display = 'none';
+                document.getElementById('main-container').style.display = 'block';
+                startTimer();
+                startEmojis();
+                initBouncy();
+            }, 800);
+        }
+
+        function startTimer() {
+            const start = new Date("November 3, 2024 00:00:00").getTime();
+            setInterval(() => {
+                const now = new Date().getTime();
+                const diff = now - start;
+                const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const s = Math.floor((diff % (1000 * 60)) / 1000);
+                document.getElementById('timer').innerHTML = `${d}d : ${h}h : ${m}m : ${s}s`;
+            }, 1000);
+        }
+
+        function startEmojis() {
+            const icons = ['❤️', '💍', '✨', '🦋', '🦢', '💖'];
+            setInterval(() => {
+                const e = document.createElement('div');
+                e.className = 'emoji';
+                e.innerHTML = icons[Math.floor(Math.random() * icons.length)];
+                e.style.left = Math.random() * 100 + 'vw';
+                document.body.appendChild(e);
+                setTimeout(() => e.remove(), 6000);
+            }, 900);
+        }
+
+        function initBouncy() {
+            const obs = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if(entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    } else {
+                        entry.target.classList.remove('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+            document.querySelectorAll('.section').forEach(s => obs.observe(s));
+        }
+    </script>
+</body>
+</html>
